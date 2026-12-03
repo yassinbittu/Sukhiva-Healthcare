@@ -1,0 +1,18 @@
+SUKHIVA HEALTHCARE — TAILWIND CSS SETUP
+
+1. Extract this ZIP.
+2. Open the project folder in VS Code.
+3. Run: npm install
+4. Run: npm run dev
+
+Tailwind CSS v3, PostCSS and Autoprefixer are configured for Vite.
+The four former stylesheet imports were replaced by one Tailwind entry point:
+src/styles/tailwind.css
+
+The original visual rules have been consolidated into Tailwind's @layer
+components to preserve the supplied page layouts, responsive behavior,
+carousel transforms, popup, and animations during migration. Tailwind utility
+classes can now be used directly in JSX with the Sukhiva theme colors:
+text-sukhiva-navy, bg-sukhiva-green, text-sukhiva-orange, etc.
+
+The node_modules folder is intentionally not included. npm install recreates it.
