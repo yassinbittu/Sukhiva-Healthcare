@@ -1,18 +1,12 @@
 
 import { useEffect, useState } from 'react';
-import {
-  X,
-  HeartHandshake,
-  ShieldCheck,
-  Phone,
-  Send,
-} from 'lucide-react';
-
+import { X, Phone, Send, ShieldCheck } from 'lucide-react';
 import { services } from '../data/services';
 import { contact } from '../data/contact';
 
 export default function ContactPopup() {
   const [open, setOpen] = useState(true);
+
   const [values, setValues] = useState({
     name: '',
     email: '',
@@ -43,10 +37,10 @@ export default function ContactPopup() {
   }, [open]);
 
   const update = (e) => {
-    setValues({
-      ...values,
+    setValues((prev) => ({
+      ...prev,
       [e.target.name]: e.target.value,
-    });
+    }));
   };
 
   const submit = (e) => {
@@ -88,7 +82,6 @@ Email: ${values.email || 'Not provided'}
 Phone: ${values.phone}
 Service: ${values.service}
 City: ${values.city}
-
 Message: ${values.message || 'No additional message'}
 
 Thank you.
@@ -97,7 +90,6 @@ Thank you.
     const url = `${contact.whatsappLink}?text=${encodeURIComponent(message)}`;
 
     window.open(url, '_blank', 'noopener,noreferrer');
-
     setOpen(false);
   };
 
@@ -115,65 +107,23 @@ Thank you.
         aria-modal="true"
         aria-labelledby="booking-title"
       >
-
-        {/* Left Information Panel */}
-
-        <div className="booking-side">
-
-          <div className="booking-brand">
-            <img src="/images/logo.png" alt="Sukhiva Healthcare" />
-          </div>
-
-          <div className="booking-side-content">
-
-            <div className="booking-icon">
-              <HeartHandshake size={48} />
-            </div>
-
-            <span>YOUR FAMILY, OUR PRIORITY</span>
-
-            <h2>Care That Comes Home.</h2>
-
-            <p>
-              Compassionate healthcare and professional
-              support for your loved ones, right at home.
-            </p>
-
-            <div className="booking-trust">
-              <ShieldCheck size={22} />
-              <span>Personalized Healthcare Support</span>
-            </div>
-
-            <div className="booking-trust">
-              <HeartHandshake size={22} />
-              <span>Care With Dignity and Compassion</span>
-            </div>
-
-          </div>
-
-          <div className="booking-side-bottom">
-            Quality Care. Better Life.
-          </div>
-
-        </div>
-
-        {/* Right Contact Form */}
+        <button
+          className="booking-close"
+          onClick={() => setOpen(false)}
+          aria-label="Close popup"
+          type="button"
+        >
+          <X size={24} />
+        </button>
 
         <div className="booking-form-area">
-
-          <button
-            className="booking-close"
-            onClick={() => setOpen(false)}
-            aria-label="Close popup"
-            type="button"
-          >
-            <X size={25} />
-          </button>
 
           <div className="booking-form-heading">
             <span className="eyebrow">WE ARE HERE TO HELP</span>
             <h2 id="booking-title">Book A Service</h2>
-            <p>Tell us your requirements. Our team will assist you.</p>
+            <p>
+              Tell us your requirements. Our team will assist you.
+            </p>
           </div>
 
           <form onSubmit={submit}>
@@ -188,7 +138,6 @@ Thank you.
             />
 
             <div className="booking-row">
-
               <input
                 type="email"
                 name="email"
@@ -205,11 +154,9 @@ Thank you.
                 onChange={update}
                 required
               />
-
             </div>
 
             <div className="booking-row">
-
               <select
                 name="service"
                 value={values.service}
@@ -233,12 +180,11 @@ Thank you.
                 onChange={update}
                 required
               />
-
             </div>
 
             <textarea
               name="message"
-              rows="4"
+              rows="3"
               placeholder="Tell us how we can help..."
               value={values.message}
               onChange={update}
@@ -264,7 +210,6 @@ Thank you.
           </p>
 
         </div>
-
       </div>
     </div>
   );
